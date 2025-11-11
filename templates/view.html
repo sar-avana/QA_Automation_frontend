@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>View config</h3>
+
+<form method="get" class="row g-3 mb-3">
+  <div class="col-md-4">
+    <label class="form-label">Database</label>
+    <select class="form-select" name="db" onchange="this.form.submit()">
+      <option value="">-- Select DB --</option>
+      {% for dbname in dbs %}
+        <option value="{{ dbname }}" {% if dbname == selected_db %}selected{% endif %}>{{ dbname }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="col-md-4">
+    <label class="form-label">Schema</label>
+    <select class="form-select" name="schema" onchange="this.form.submit()">
+      <option value="">-- Select Schema --</option>
+      {% for s in schemas %}
+        <option value="{{ s }}" {% if s == selected_schema %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+<hr/>
+
+{% if results %}
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>DB</th>
+        <th>Schema</th>
+        <th>Fabric</th>
+        <th>TA</th>
+        <th>Status</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.db_name }}</td>
+        <td>{{ r.schema_name or '-' }}</td>
+        <td>{{ r.fabric or '-' }}</td>
+        <td>{{ r.ta or '-' }}</td>
+        <td>{{ r.status or '-' }}</td>
+        <td>{{ r.email }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No configurations found for selected values.</p>
+{% endif %}
+{% endblock %}

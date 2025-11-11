@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Edit Config (ID: {{ cfg.id }})</h3>
+
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Database</label>
+    <input type="text" class="form-control" value="{{ cfg.db_name }}" disabled>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Schema</label>
+    <input type="text" name="schema_name" class="form-control" value="{{ cfg.schema_name or '' }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Fabric</label>
+    <input type="text" name="fabric" class="form-control" value="{{ cfg.fabric or '' }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">TA</label>
+    <input type="text" name="ta" class="form-control" value="{{ cfg.ta or '' }}">
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Email</label>
+    <input type="email" name="email" class="form-control" value="{{ cfg.email }}">
+  </div>
+
+  <!-- ✅ New Status Dropdown -->
+  <div class="mb-3">
+    <label class="form-label">Status</label>
+    <select name="status" class="form-select">
+      <option value="">-- Select Status --</option>
+      <option value="Pending" {% if cfg.status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="Processing" {% if cfg.status == 'Processing' %}selected{% endif %}>Processing</option>
+      <option value="Complete" {% if cfg.status == 'Complete' %}selected{% endif %}>Complete</option>
+      <option value="QA" {% if cfg.status == 'QA' %}selected{% endif %}>QA</option>
+      <option value="Error" {% if cfg.status == 'Error' %}selected{% endif %}>Error</option>
+      <option value="Released" {% if cfg.status == 'Released' %}selected{% endif %}>Released</option>
+    </select>
+  </div>
+
+  <button type="submit" class="btn btn-success">Save Changes</button>
+  <a href="{{ url_for('update_page', db=cfg.db_name, schema=cfg.schema_name) }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

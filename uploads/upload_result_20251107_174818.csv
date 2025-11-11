@@ -1,0 +1,4 @@
+db_name,schema_name,status
+DSVC_HORIZONCOMM_WEEKLY_PLAID_PROD,COHORT_1300285,Duplicate - DB+Schema exists
+DSVC_INVITAELSPLAIDMATCHBACK_PROD,,Duplicate - DB exists without schema
+DSVC_GUARDANT_LGO_ENCOUNTERS_PROD,,Duplicate - DB exists without schema

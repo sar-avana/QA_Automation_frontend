@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Add config</h3>
+
+<form method="post" class="row g-3">
+  <div class="col-md-6">
+    <label class="form-label">Database (required)</label>
+    <input type="text" class="form-control" name="db_name" placeholder="Enter database name" required>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Email (required)</label>
+    <input type="email" class="form-control" name="email" placeholder="owner@example.com" required>
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Schema</label>
+    <input type="text" class="form-control" name="schema_name" placeholder="schema">
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">Fabric</label>
+    <input type="text" class="form-control" name="fabric" placeholder="fabric">
+  </div>
+
+  <div class="col-md-6">
+    <label class="form-label">TA</label>
+    <input type="text" class="form-control" name="ta" placeholder="TA">
+  </div>
+
+  <div class="col-12 mt-3">
+    <button class="btn btn-primary" type="submit">Add Config</button>
+    <a class="btn btn-secondary" href="{{ url_for('view_configs') }}">Back to View</a>
+  </div>
+</form>
+
+<hr>
+<div class="mt-4">
+  <a href="{{ url_for('bulk_upload') }}" class="btn btn-secondary">📤 Bulk Upload</a>
+</div>
+
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>📤 Bulk Upload Configurations</h3>
+
+<form method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label class="form-label">Select CSV File</label>
+    <input type="file" name="file" class="form-control" accept=".csv" required>
+    <small class="form-text text-muted">
+      CSV should include columns: db_name, schema_name, fabric, ta, email, status (optional)
+    </small>
+  </div>
+  <button type="submit" class="btn btn-primary">Upload</button>
+  <a href="{{ url_for('add_config') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}
